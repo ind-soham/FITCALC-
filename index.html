@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FITCALC — BMI & Daily Calorie Estimator</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Pyodide runtime: runs fitness_app.py directly in the browser on GitHub Pages -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+  <header class="glass-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-title">FITCALC</span>
+        <span class="brand-sub">Case Study 65</span>
+      </div>
+      <span id="runtime-status" class="runtime-badge">Loading Python...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">B.Tech CSE · Programming Fundamentals with Python</p>
+      <h1>Body metrics, simplified.</h1>
+      <p class="hero-desc">
+        Calculate your Body Mass Index, daily calorie requirement, and Boolean health flags — running your exact <code>fitness_app.py</code> directly in the browser.
+      </p>
+    </section>
+
+    <div class="grid-layout">
+      <!-- Input Card -->
+      <section class="card input-card">
+        <div class="card-header">
+          <h2>Body Measurements</h2>
+          <div class="preset-bar" aria-label="Test Case Presets">
+            <button type="button" id="btn-typical" class="chip-btn">Typical</button>
+            <button type="button" id="btn-boundary" class="chip-btn">Boundary</button>
+            <button type="button" id="btn-invalid" class="chip-btn">Invalid</button>
+          </div>
+        </div>
+
+        <form id="fitcalc-form" onsubmit="return false;">
+          <div class="field-row">
+            <div class="field">
+              <label for="weight">Weight (kg)</label>
+              <input type="number" id="weight" step="any" value="68" placeholder="e.g. 68" required />
+            </div>
+            <div class="field">
+              <label for="height">Height (cm)</label>
+              <input type="number" id="height" step="any" value="172" placeholder="e.g. 172" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="age">Age (years)</label>
+              <input type="number" id="age" step="1" value="22" placeholder="e.g. 22" required />
+            </div>
+            <div class="field">
+              <label for="activity">Activity Factor (1.2 – 1.9)</label>
+              <input type="number" id="activity" step="any" value="1.55" placeholder="e.g. 1.55" required />
+            </div>
+          </div>
+
+          <p class="helper-text">
+            Guide: <strong>1.2</strong> Desk · <strong>1.375</strong> Light · <strong>1.55</strong> Moderate · <strong>1.725</strong> High · <strong>1.9</strong> Very High
+          </p>
+
+          <button type="button" id="calculate-btn" class="primary-btn">Run Python Script</button>
+        </form>
+
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+      </section>
+
+      <!-- Results Card -->
+      <section class="card results-card">
+        <div class="card-header">
+          <h2>Health Summary</h2>
+          <span class="pill-subtle">fitness_app.py Output</span>
+        </div>
+
+        <div id="results-section">
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Body Mass Index</span>
+              <span id="bmi-value" class="metric-number">23.0</span>
+              <span class="metric-unit">kg / m²</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Daily Requirement</span>
+              <span id="calories-value" class="metric-number">2557.5 kcal</span>
+              <span class="metric-unit">Mifflin–St Jeor × Activity</span>
+            </div>
+          </div>
+
+          <div class="flags-list">
+            <div class="flag-row">
+              <div>
+                <div class="flag-name"><code>is_underweight</code></div>
+                <div class="flag-rule">BMI &lt; 18.5</div>
+              </div>
+              <span id="flag-underweight" class="flag-pill flag-false">False</span>
+            </div>
+
+            <div class="flag-row">
+              <div>
+                <div class="flag-name"><code>is_normal</code></div>
+                <div class="flag-rule">18.5 &le; BMI &lt; 25</div>
+              </div>
+              <span id="flag-normal" class="flag-pill flag-true">True</span>
+            </div>
+
+            <div class="flag-row">
+              <div>
+                <div class="flag-name"><code>needs_attention</code></div>
+                <div class="flag-rule">is_underweight or BMI &ge; 30</div>
+              </div>
+              <span id="flag-attention" class="flag-pill flag-false">False</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-wrapper">
+          <div class="console-header">Python print() Console Output</div>
+          <pre id="console-output" class="console-box">Initializing Python runtime...</pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>FITCALC Prototype · Separated <code>index.html</code>, <code>style.css</code>, <code>script.js</code> &amp; <code>fitness_app.py</code></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
